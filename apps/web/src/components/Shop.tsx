@@ -9,7 +9,7 @@ import {
 import { ShoppingBag, UserRound, Pencil, Trash2 } from "lucide-react";
 import { z } from "zod";
 import { api, type Line, type Config, type Profile } from "@/lib/api";
-import type {Quote} from "@/lib/api";
+import type { Quote } from "@/lib/api";
 import { labels } from "@/lib/labels";
 import { messages, money, type Lang } from "@/lib/messages";
 import type { Categories, Product } from "@/lib/catalog";
@@ -100,9 +100,12 @@ export function Shop({
       } catch {}
     });
     api<Config>("storefront/" + branch)
-      .then((c) => {
+      .then(async (c) => {
         if (live) load(c);
-        if (c.accounts)
+        if (
+          c.accounts &&
+          (await api<{ customer: boolean }>("session")).customer
+        )
           return api<Profile>("account").then((p) => {
             if (live) update(p);
           });
@@ -113,14 +116,39 @@ export function Shop({
       window.removeEventListener("hashchange", link);
     };
   }, [branch, storage]);
-  const [estimate,estimateAs]=useState<{lines:Line[];quote:Quote}>();
-  const snapshot=estimate?.lines===lines?estimate.quote.snapshot:undefined;
-  useEffect(()=>{
-   if(panel!=="bag"||!config?.open||!lines.length)return;
-   let active=true;
-   const timer=setTimeout(()=>api<Quote>("checkout/quote","POST",{items:lines,branch,language:lang,...config.pickup?{method:"pickup"}:{method:"delivery",zone:config.zones[0]?.slug}}).then(quote=>{if(active)estimateAs({lines,quote})}).catch(()=>{}),180);
-   return()=>{active=false;clearTimeout(timer)};
-  },[panel,config,lang,lines,branch]);
+  const [unpriced, mark] = useState<Line[]>();
+  const [estimate, estimateAs] = useState<{ lines: Line[]; quote: Quote }>();
+  const snapshot =
+    estimate?.lines === lines ? estimate.quote.snapshot : undefined;
+  useEffect(() => {
+    if (panel !== "bag" || !config?.open || !lines.length) return;
+    let active = true;
+    const timer = setTimeout(
+      () =>
+        api<Quote>("checkout/quote", "POST", {
+          items: lines,
+          branch,
+          language: lang,
+          ...(config.pickup
+            ? { method: "pickup" }
+            : { method: "delivery", zone: config.zones[0]?.slug }),
+        })
+          .then((quote) => {
+            if (active) {
+              mark(undefined);
+              estimateAs({ lines, quote });
+            }
+          })
+          .catch(() => {
+            if (active) mark(lines);
+          }),
+      180,
+    );
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [panel, config, lang, lines, branch]);
   function change(next: Line[]) {
     set(next);
     try {
@@ -152,18 +180,39 @@ export function Shop({
       )}
       {panel === "account" && (
         <Account
+          mail={!!config?.mail}
           profile={profile}
           update={update}
           lang={lang}
           close={close}
           repeat={(items) => {
-            change([...lines, ...items].slice(0, 40));
+            if (lines.length + items.length > 40) throw Error();
+            change([...lines, ...items]);
             open("bag");
           }}
         />
       )}
       {typeof panel === "object" && (
         <Builder
+          favorite={profile?.favorites.includes(panel.product.slug)}
+          full={lines.length >= 40 && panel.index === undefined}
+          toggleFavorite={async () => {
+            if (!profile) return;
+            const slug = panel.product.slug;
+            const favorites = profile.favorites.includes(slug)
+              ? profile.favorites.filter((v) => v !== slug)
+              : [...profile.favorites, slug];
+            const { first, last, phone, addresses } = profile;
+            update(
+              await api<Profile>("account", "PUT", {
+                first,
+                last,
+                phone,
+                addresses,
+                favorites,
+              }),
+            );
+          }}
           product={panel.product}
           initial={panel.index === undefined ? undefined : lines[panel.index]}
           lang={lang}
@@ -188,11 +237,22 @@ export function Shop({
                     <div className="pair">
                       <b>{p?.[lang] ?? line.product}</b>
                       <span>
-                        {!p?.available ? m.sold : snapshot?money(snapshot.items[i].amount,lang):"…"}
+                        {!p?.available
+                          ? m.sold
+                          : snapshot
+                            ? money(snapshot.items[i].amount, lang)
+                            : "…"}
                       </span>
                     </div>
                     <small>
-                      {snapshot&&[snapshot.items[i].variant,...snapshot.items[i].options].filter(Boolean).map(o=>o?.[lang]).join(" · ")}
+                      {snapshot &&
+                        [
+                          snapshot.items[i].variant,
+                          ...snapshot.items[i].options,
+                        ]
+                          .filter(Boolean)
+                          .map((o) => o?.[lang])
+                          .join(" · ")}
                     </small>
                     <div className="pair">
                       <Counter
@@ -222,7 +282,19 @@ export function Shop({
                   </div>
                 );
               })}
-              {snapshot&&<div className="pair"><b>{t.subtotal}</b><b>{money(snapshot.subtotal,lang)}</b></div>}
+              {snapshot && (
+                <div className="pair">
+                  <b>{t.subtotal}</b>
+                  <b>{money(snapshot.subtotal, lang)}</b>
+                </div>
+              )}
+              {unpriced === lines && (
+                <p role="alert">
+                  {Number(config?.minimum) > 0
+                    ? t.minimum + " · " + money(config!.minimum, lang)
+                    : t.problem}
+                </p>
+              )}
               {!config ? (
                 <p role="alert">{t.problem}</p>
               ) : (

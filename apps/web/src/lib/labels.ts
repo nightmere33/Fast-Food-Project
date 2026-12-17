@@ -1,5 +1,15 @@
 import type { Lang } from "./messages";
 const pairs = {
+  full: ["40 articles différents maximum", "الحد الأقصى 40 صنفا"],
+  completeProfile: [
+    "Complétez votre profil puis réessayez.",
+    "أكمل ملفك ثم أعد المحاولة.",
+  ],
+  recover: ["Mot de passe oublié", "نسيت كلمة المرور"],
+  verify: ["Vérifier mon e-mail", "تأكيد البريد الإلكتروني"],
+  sendCode: ["Envoyer un code", "إرسال الرمز"],
+  code: ["Code reçu par e-mail", "رمز البريد الإلكتروني"],
+  passwordHint: ["12 caractères minimum", "12 حرفًا على الأقل"],
   bag: ["Panier", "السلة"],
   add: ["Ajouter au panier", "أضف إلى السلة"],
   edit: ["Modifier", "تعديل"],

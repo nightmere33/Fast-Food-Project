@@ -71,7 +71,13 @@ class Session(APIView):
         return [LoginLimit()] if self.request.method == "POST" else []
 
     def get(self, request):
-        return Response({"csrf": get_token(request), "staff": request.user.is_staff})
+        return Response(
+            {
+                "csrf": get_token(request),
+                "staff": request.user.is_staff,
+                "customer": request.user.is_authenticated and not request.user.is_staff,
+            }
+        )
 
     def post(self, request):
         username = (

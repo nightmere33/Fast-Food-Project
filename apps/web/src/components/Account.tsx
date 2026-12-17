@@ -6,12 +6,14 @@ import { labels } from "@/lib/labels";
 import { Sheet } from "./Sheet";
 
 export default function Account({
+  mail,
   profile,
   update,
   close,
   lang,
   repeat,
 }: {
+  mail: boolean;
   profile?: Profile;
   update: (p?: Profile) => void;
   close: () => void;
@@ -160,6 +162,7 @@ export default function Account({
               autoComplete={register ? "new-password" : "current-password"}
             />
           </label>
+          {register && <small>{t.passwordHint}</small>}
           <button disabled={busy} className="cta wide">
             {register ? t.register : m.login}
           </button>
@@ -172,6 +175,71 @@ export default function Account({
           </button>
         </form>
       )}
+      {mail && <Recovery lang={lang} loggedIn={!!profile} />}
     </Sheet>
+  );
+}
+
+function Recovery({ lang, loggedIn }: { lang: Lang; loggedIn: boolean }) {
+  const [sent, set] = useState(false),
+    [feedback, notify] = useState(""),
+    [busy, wait] = useState(false);
+  const t = labels(lang),
+    m = messages[lang];
+  async function send(form: FormData) {
+    wait(true);
+    notify("");
+    try {
+      await api(
+        "account/mail/" +
+          (sent ? "confirm-" : "") +
+          (loggedIn ? "verify" : "reset"),
+        "POST",
+        Object.fromEntries(form),
+      );
+      if (sent) notify(t.saved);
+      set(!sent);
+    } catch {
+      notify(t.problem);
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <details>
+      <summary>{loggedIn ? t.verify : t.recover}</summary>
+      <form
+        key={String(sent)}
+        onSubmit={(e) => {
+          e.preventDefault();
+          void send(new FormData(e.currentTarget));
+        }}
+      >
+        <label>
+          {sent ? t.code : loggedIn ? t.email : m.user}
+          <input
+            name={sent ? "code" : loggedIn ? "email" : "username"}
+            type={!sent && loggedIn ? "email" : "text"}
+            required
+          />
+        </label>
+        {sent && !loggedIn && (
+          <label>
+            {m.pass}
+            <input
+              type="password"
+              minLength={12}
+              required
+              autoComplete="new-password"
+              name="password"
+            />
+          </label>
+        )}
+        <button className="minor" disabled={busy}>
+          {sent ? t.save : t.sendCode}
+        </button>
+        {feedback && <p role="status">{feedback}</p>}
+      </form>
+    </details>
   );
 }

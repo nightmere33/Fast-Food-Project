@@ -8,6 +8,9 @@ import { messages, money, type Lang } from "@/lib/messages";
 import { Counter, Sheet } from "./Sheet";
 
 export default function Builder({
+  favorite,
+  full,
+  toggleFavorite,
   product: p,
   initial,
   lang,
@@ -16,6 +19,9 @@ export default function Builder({
 }: {
   product: Product;
   initial?: Line;
+  favorite?: boolean;
+  full: boolean;
+  toggleFavorite: () => Promise<void>;
   lang: Lang;
   save: (line: Line) => void;
   close: () => void;
@@ -24,6 +30,7 @@ export default function Builder({
     m = messages[lang];
   const [choices, load] = useState<Choices>(),
     [error, fail] = useState(false);
+  const [favoriteError, warn] = useState(false);
   const [quantity, set] = useState(initial?.quantity ?? 1);
   const [variant, choose] = useState(initial?.variant);
   const [options, select] = useState(initial?.options ?? []);
@@ -151,13 +158,28 @@ export default function Builder({
               })}
             </fieldset>
           ))}
+          {favorite !== undefined && (
+            <button
+              className="minor"
+              aria-pressed={favorite}
+              onClick={() =>
+                toggleFavorite()
+                  .then(() => warn(false))
+                  .catch(() => warn(true))
+              }
+            >
+              {favorite ? "♥" : "♡"} {t.favorite}
+            </button>
+          )}
+          {favoriteError && <p role="alert">{t.completeProfile}</p>}
+          {full && <p role="alert">{t.full}</p>}
           <div className="pair">
             <Counter lang={lang} value={quantity} set={set} />
             <strong>{money(String(amount), lang)}</strong>
           </div>
           <button
             className="cta wide"
-            disabled={!valid}
+            disabled={!valid || full}
             onClick={() =>
               save({ product: p.slug, quantity, variant, options })
             }

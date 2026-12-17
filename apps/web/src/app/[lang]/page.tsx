@@ -21,6 +21,8 @@ export default async function Store({ params }: Route) {
         <div className="wrap scene">
           <HeroImage
             motion={b.motion}
+            lang={lang}
+            model={b.model && star.slug === "double" && !star.media_url}
             src={
               star.media_url ||
               (star.slug === "double" ? "/food/hero.webp" : star.image)

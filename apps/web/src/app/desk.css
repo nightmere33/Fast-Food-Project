@@ -1,0 +1,212 @@
+.staff:has(.office) {
+  max-width: 1280px;
+  width: 96%;
+  margin: 24px auto;
+  padding: 0 12px;
+}
+.staffTop,
+.tabs,
+.commands,
+.console .pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.staffTop,
+.console .pair {
+  justify-content: space-between;
+}
+.staffTop {
+  margin-block: 16px;
+}
+.staffTop span {
+  margin-inline-start: auto;
+}
+.console .tabs {
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--dark);
+  gap: 4px;
+}
+.tabs button,
+.commands button,
+.audio {
+  font-weight: bold;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 12px;
+}
+.tabs button {
+  color: white;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #151311;
+}
+.console .work {
+  display: grid;
+  grid-template-columns: minmax(320px, 36%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.staff .console section {
+  padding: 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 18px 0;
+}
+.console .queue {
+  max-height: 75dvh;
+  overflow: auto;
+}
+.console .switch {
+  margin: 12px 0;
+}
+.orderRow,
+.entry > button {
+  display: block;
+  text-align: start;
+  width: 100%;
+  padding: 16px 12px;
+  border-bottom: 1px solid #19171322;
+}
+.orderRow[aria-pressed="true"] {
+  background: var(--paper);
+  border-radius: 12px;
+  box-shadow: inset 4px 0 var(--dark);
+}
+.orderRow bdi {
+  font-weight: 700;
+  font-size: 14px;
+}
+.orderRow .pair + .pair {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.orderRow i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d35400;
+  margin-inline-end: 6px;
+}
+.console .badge {
+  background: var(--paper);
+  padding: 8px 12px;
+  border-radius: 24px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.console .commands {
+  margin-block: 18px;
+}
+.commands button:not(.cta),
+.audio {
+  background: #f2f1ec;
+}
+.commands .cta {
+  margin: 0;
+}
+.console .summary .pair {
+  margin-block: 12px;
+}
+.blank {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+}
+.console .editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.console label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.console input[type="checkbox"] {
+  width: 22px;
+  min-height: 22px;
+}
+.console input {
+  margin: 0;
+}
+.console .manager .tabs {
+  background: var(--paper);
+}
+.manager .tabs button {
+  color: var(--dark);
+}
+.console .editor .commands {
+  grid-column: 1/-1;
+}
+#thermal {
+  display: none;
+}
+@media (max-width: 760px) {
+  .console .work,
+  .console .editor {
+    display: block;
+  }
+  .staff:has(.office) {
+    width: 100%;
+    margin: 12px auto;
+  }
+  .console .queue {
+    max-height: 42dvh;
+  }
+  .staff .console section {
+    padding: 14px;
+  }
+  .staffTop span {
+    margin: 0;
+  }
+  .tabs button {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}
+@media print {
+  @page {
+    margin: 0;
+  }
+  body:has(#thermal) > :not(#thermal) {
+    display: none !important;
+  }
+  body:has(#thermal) {
+    background: white;
+    color: black;
+    margin: 0;
+  }
+  #thermal {
+    display: block;
+    padding: 3mm;
+    font:
+      normal 10pt/1.35 Arial,
+      sans-serif;
+    overflow-wrap: anywhere;
+  }
+  #thermal h2 {
+    font-weight: bold;
+    font-size: 14pt;
+  }
+  #thermal bdi {
+    font-weight: bold;
+  }
+  #thermal .pair,
+  #thermal .foodLine {
+    break-inside: avoid;
+    margin: 2mm 0;
+    display: block;
+  }
+  #thermal small {
+    display: block;
+    color: black;
+  }
+  #thermal .summary .pair:last-child {
+    font-size: 13pt;
+  }
+}

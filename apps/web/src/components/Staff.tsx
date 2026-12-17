@@ -2,8 +2,9 @@
 import { useEffect, useState } from "react";
 import { messages, type Lang } from "@/lib/messages";
 
+import Desk, { type Branch } from "./Desk";
 type Stats = {
-  branches: Record<Lang, string>[];
+  branches: Branch[];
   products: number;
   available: number;
 };
@@ -25,6 +26,7 @@ async function request(
 
 export default function Staff({ lang }: { lang: Lang }) {
   const t = messages[lang];
+  const [branch, choose] = useState(0);
   const [stats, show] = useState<Stats>();
   const [busy, setBusy] = useState(true);
   const [error, fail] = useState(false);
@@ -60,6 +62,7 @@ export default function Staff({ lang }: { lang: Lang }) {
         csrf,
         form,
       );
+      choose(0);
       show(session.staff ? await request("admin/summary") : undefined);
     } catch {
       fail(true);
@@ -68,27 +71,45 @@ export default function Staff({ lang }: { lang: Lang }) {
     }
   }
 
+  if (stats && !busy)
+    return (
+      <div className="office">
+        <div className="staffTop">
+          <h1>
+            {t.staff} ·{" "}
+            {stats.branches.length === 1 ? (
+              stats.branches[0][lang]
+            ) : (
+              <select
+                aria-label={t.info}
+                value={branch}
+                onChange={(e) => choose(Number(e.target.value))}
+              >
+                {stats.branches.map((b, i) => (
+                  <option key={b.slug} value={i}>
+                    {b[lang]}
+                  </option>
+                ))}
+              </select>
+            )}
+          </h1>
+          <span>
+            {t.count} · {stats.products}
+          </span>
+          <button className="minor" onClick={() => change()}>
+            {t.logout}
+          </button>
+        </div>
+        {error && <p role="alert">{t.fail}</p>}
+        <Desk key={branch} branch={stats.branches[branch]} lang={lang} />
+      </div>
+    );
   return (
     <section>
       <h1>{t.staff}</h1>
       {error && <p role="alert">{t.fail}</p>}
       {busy ? (
         <p>{t.loading}</p>
-      ) : stats ? (
-        <div>
-          {stats.branches.map((b, i) => (
-            <strong key={i}>{b[lang]}</strong>
-          ))}
-          <p>
-            {t.count} · {stats.products}
-          </p>
-          <p>
-            {t.available} · {stats.available}
-          </p>
-          <button className="cta" onClick={() => change()}>
-            {t.logout}
-          </button>
-        </div>
       ) : (
         <form
           onSubmit={(e) => {

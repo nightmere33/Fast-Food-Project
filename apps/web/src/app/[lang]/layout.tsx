@@ -1,9 +1,11 @@
+import DevTools from "@/components/DevTools";
 import type { CSSProperties, ReactNode } from "react";
 import { brand } from "@/lib/brand";
 import { locale, type Route } from "@/lib/messages";
 import "../base.tailwind.css";
 import "../store.css";
 import "../commerce.css";
+import "../desk.css";
 
 export const dynamic = "force-dynamic";
 export function generateMetadata() {
@@ -27,6 +29,7 @@ export default async function Layout({
           } as CSSProperties
         }
       >
+        {process.env.NODE_ENV === "development" && <DevTools />}
         {children}
       </body>
     </html>

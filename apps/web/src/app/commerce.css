@@ -269,3 +269,70 @@ button:disabled {
     padding: 0 7px;
   }
 }
+
+.visual.rendered {
+  z-index: 0;
+  mask-image: none;
+  background: radial-gradient(ellipse at center, #6a3118 0%, transparent 68%);
+}
+.rendered img {
+  visibility: hidden;
+}
+.rendered canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 91%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.rendered canvas:active {
+  cursor: grabbing;
+}
+.copy {
+  position: relative;
+}
+.modelTools {
+  position: absolute;
+  bottom: 3%;
+  inset-inline-end: 3%;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.modelTools button,
+.modelTools span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  background: #16120cdb;
+  border: 1px solid #ffffff73;
+  padding: 8px 15px;
+  border-radius: 32px;
+  min-height: 44px;
+}
+.modelTools button:hover {
+  background: #30251c;
+}
+.scene:has(.rendered) .seal {
+  display: none;
+}
+@media (max-width: 760px) {
+  .modelTools {
+    bottom: 8px;
+    inset-inline-end: auto;
+  }
+  .visual.rendered {
+    margin-bottom: 36px;
+  }
+  .scene:has(.modelTools) .seal {
+    bottom: 12%;
+  }
+  .modelTools button {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+}

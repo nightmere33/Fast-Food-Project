@@ -94,7 +94,7 @@ export function Summary({
       {s.items.map((p, i) => (
         <div className="pair" key={i}>
           <div>
-            {p.quantity} × {p[lang]}
+            {p.quantity} × {p[lang]} <small>{money(p.unit, lang)} / 1</small>
             <small>
               {[p.variant, ...p.options]
                 .filter(Boolean)
