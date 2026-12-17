@@ -1,0 +1,50 @@
+name: forge-demo
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: forge
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - demo-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U forge -d forge"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/backend.Dockerfile
+    volumes:
+      - demo-media:/srv/apps/backend/media
+      - demo-state:/srv/state
+    environment:
+      DEMO: "1"
+      DEMO_KEY_FILE: /srv/state/.demo-key
+      PGHOST: db
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/web.Dockerfile
+    environment:
+      RESTAURANT: ${RESTAURANT:-demo}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  demo-data: {}
+  demo-media: {}
+  demo-state: {}

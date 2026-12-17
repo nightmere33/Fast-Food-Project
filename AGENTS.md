@@ -1,0 +1,1 @@
+Read Origin_Forge_Restaurant_Web_App_Codex_Plan.md and docs/architecture.md before changing domain behavior. Keep per-instance configuration separate from shared components. Run the checks in README.md before handoff. Never commit local credentials or real customer data. Keep fictional fixtures behind DEMO. Report each milestone before starting the next.

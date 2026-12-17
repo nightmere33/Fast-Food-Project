@@ -1,0 +1,13 @@
+{
+  "version": 1,"model":true,
+  "name": "Ember & Bun",
+  "style": "ember",
+  "accent": "#ff662d",
+  "paper": "#fff8ec",
+  "dark": "#151311",
+  "motion": "push",
+  "sections": [
+    "hero",
+    "menu"
+  ]
+}

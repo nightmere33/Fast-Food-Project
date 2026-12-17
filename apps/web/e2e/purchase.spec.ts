@@ -1,0 +1,26 @@
+import {test,expect} from "@playwright/test";
+test("customer places a pickup order on mobile", async({page})=>{
+ test.skip(process.env.FLOW_TEST!=="1","isolated database only");
+ await page.setViewportSize({width:375,height:812});
+ await page.goto("/fr");
+ await page.locator(".tile").first().click();
+ const dialog=page.getByRole("dialog");
+ await dialog.getByText("Standard",{exact:true}).click();
+ await dialog.getByText("Cheddar",{exact:true}).click();
+ await dialog.getByText("Ajouter au panier").click();
+ await expect(dialog).toContainText("950");
+ await page.reload();
+ await page.locator(".bagButton").click();
+ await dialog.getByText("Passer commande").click();
+ await dialog.locator('[name=first]').fill("Demo");
+ await dialog.locator('[name=last]').fill("Test");
+ await dialog.locator('[name=phone]').fill("0555555555");
+ await dialog.getByText("Vérifier le total").click();
+ await expect(dialog).toContainText("950");
+ await dialog.getByText("Confirmer la commande").click();
+ await expect(dialog).toContainText("En attente");
+ await expect(page).toHaveURL(/#track=[0-9a-f]{64}/);
+ expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain("0555555555");
+ await page.reload();
+ await expect(dialog).toContainText("En attente");
+});

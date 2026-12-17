@@ -1,0 +1,271 @@
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.headerControls,
+.shopActions,
+.shopActions button,
+.icons,
+.sheetHead,
+.counter,
+.pair,
+.option,
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.headerControls {
+  gap: 16px;
+}
+.shopActions button,
+.icons button,
+.sheetHead button,
+.counter button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.shopActions .bagButton {
+  display: flex;
+  background: var(--accent);
+  color: #151311;
+  border-radius: 28px;
+  padding: 0 18px;
+  font-weight: 800;
+}
+.floating {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-end: 5%;
+  z-index: 8;
+  box-shadow: 0 6px 24px #231b122d;
+}
+.sheet {
+  padding: 0 24px 24px;
+  width: min(94vw, 490px);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+.sheetHead,
+.pair {
+  justify-content: space-between;
+}
+.sheetHead {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  min-height: 68px;
+  padding: 8px 0;
+  border-bottom: 1px solid #16120e1f;
+  margin-bottom: 14px;
+}
+.sheetHead h2,
+.sheet h3,
+.console h2 {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.sheetHead button,
+.counter,
+.switch {
+  border-radius: 36px;
+  background: #f6f4ef;
+}
+.sheet .dish {
+  height: 175px;
+  object-fit: contain;
+}
+.sheet label:not(.option),
+.console label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-block: 12px;
+}
+.sheet input:not([type="checkbox"], [type="radio"]),
+.sheet select,
+.console input,
+.console select,
+.console textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid #16120e3d;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  background: white;
+}
+.sheet input,
+.console input {
+  accent-color: var(--dark);
+}
+.sheet fieldset,
+.cartRow,
+.sheet details {
+  padding-block: 12px;
+  border-bottom: 1px solid #16120e22;
+  margin-bottom: 16px;
+}
+.sheet legend,
+.sheet summary {
+  font-weight: 700;
+}
+.sheet summary {
+  cursor: pointer;
+}
+.option {
+  min-height: 44px;
+  padding: 6px 0;
+}
+.option input {
+  width: 20px;
+  height: 20px;
+}
+.option span {
+  flex: 1;
+}
+.sheet small,
+.console small {
+  font-size: 13px;
+  display: block;
+  font-weight: 400;
+  color: #675e54;
+}
+.sheet .pair {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.summary {
+  margin-block: 18px;
+}
+.summary .pair {
+  align-items: baseline;
+}
+.summary bdi {
+  white-space: nowrap;
+}
+.summary .pair:last-child {
+  font-size: 22px;
+  font-weight: bold;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.wide {
+  width: 100%;
+  justify-content: center;
+  margin-top: 16px;
+}
+.minor {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.switch {
+  padding: 4px;
+  gap: 0;
+}
+.switch button {
+  flex: 1;
+  border-radius: 25px;
+  padding: 9px 12px;
+  min-height: 44px;
+  font-weight: bold;
+}
+.switch [aria-pressed="true"] {
+  background: var(--dark);
+  color: white;
+}
+.notice,
+.sheet pre,
+[role="alert"] {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[role="alert"] {
+  color: #952b1b;
+}
+@media (max-width: 960px) {
+  nav {
+    gap: 12px;
+  }
+  .bar {
+    width: 94%;
+  }
+  .headerControls,
+  .shopActions {
+    gap: 4px;
+  }
+}
+@media (max-width: 860px) {
+  nav {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .language svg {
+    display: none;
+  }
+  .language {
+    border: 0;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .shopActions .bagButton {
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  .bar {
+    gap: 4px;
+  }
+  .logo svg {
+    width: 26px;
+  }
+  .sheet {
+    padding: 0 16px 18px;
+  }
+  .sheetHead h2 {
+    font-size: 20px;
+  }
+  .floating {
+    bottom: 16px;
+  }
+}
+@media (max-width: 375px) {
+  .logo {
+    font-size: 15px;
+  }
+  .logo svg {
+    width: 20px;
+  }
+  .shopActions button {
+    min-width: 36px;
+  }
+  .headerControls {
+    gap: 0;
+  }
+  .shopActions .bagButton {
+    padding: 0 7px;
+  }
+}

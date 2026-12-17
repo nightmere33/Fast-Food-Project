@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "Jardin Club",
+  "style": "garden",
+  "accent": "#d9fa75",
+  "paper": "#f5faef",
+  "dark": "#123e34",
+  "motion": "slide",
+  "sections": [
+    "hero",
+    "menu"
+  ]
+}

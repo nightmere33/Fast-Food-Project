@@ -1,0 +1,393 @@
+{
+  "branch": {
+    "fr": "Alger Centre",
+    "ar": "الجزائر الوسطى"
+  },
+  "zones": [
+    {
+      "slug": "centre",
+      "fr": "Centre",
+      "ar": "الوسط",
+      "fee": "0.00"
+    },
+    {
+      "slug": "west",
+      "fr": "Ouest",
+      "ar": "الغرب",
+      "fee": "150.00"
+    }
+  ],
+  "groups": [
+    {
+      "slug": "size",
+      "fr": "Taille",
+      "ar": "الحجم",
+      "minimum": 1,
+      "maximum": 1,
+      "options": [
+        {
+          "slug": "regular",
+          "fr": "Standard",
+          "ar": "عادي",
+          "extra": "0.00"
+        },
+        {
+          "slug": "large",
+          "fr": "Grand",
+          "ar": "كبير",
+          "extra": "150.00"
+        }
+      ]
+    },
+    {
+      "slug": "extras",
+      "fr": "Suppléments",
+      "ar": "إضافات",
+      "minimum": 0,
+      "maximum": 2,
+      "options": [
+        {
+          "slug": "cheese",
+          "fr": "Cheddar",
+          "ar": "شيدر",
+          "extra": "100.00"
+        },
+        {
+          "slug": "pickles",
+          "fr": "Cornichons",
+          "ar": "مخلل",
+          "extra": "0.00"
+        }
+      ]
+    },
+    {
+      "slug": "side",
+      "fr": "Accompagnement",
+      "ar": "المقبلات",
+      "minimum": 1,
+      "maximum": 1,
+      "options": [
+        {
+          "slug": "combo-fries",
+          "fr": "Frites",
+          "ar": "بطاطا",
+          "extra": "0.00"
+        },
+        {
+          "slug": "combo-rings",
+          "fr": "Onion rings",
+          "ar": "حلقات البصل",
+          "extra": "100.00"
+        }
+      ]
+    },
+    {
+      "slug": "drink",
+      "fr": "Boisson",
+      "ar": "المشروب",
+      "minimum": 1,
+      "maximum": 1,
+      "options": [
+        {
+          "slug": "combo-cola",
+          "fr": "Cola",
+          "ar": "كولا",
+          "extra": "0.00"
+        },
+        {
+          "slug": "combo-lemon",
+          "fr": "Citronnade",
+          "ar": "ليمونادة",
+          "extra": "100.00"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "slug": "burgers",
+      "fr": "Burgers",
+      "ar": "برغر",
+      "products": [
+        {
+          "slug": "double",
+          "fr": "Double Smash",
+          "ar": "دبل سماش",
+          "description_fr": "Deux steaks smashés, cheddar fondant, oignons caramélisés et sauce maison.",
+          "description_ar": "قطعتا لحم بقري، شيدر ذائب، بصل مكرمل وصلصة البيت.",
+          "price": "850.00",
+          "available": true,
+          "featured": true,
+          "image": "/food/0.webp",
+          "groups": [
+            "size",
+            "extras"
+          ]
+        },
+        {
+          "slug": "classic",
+          "fr": "Le Classique",
+          "ar": "كلاسيك",
+          "description_fr": "Bœuf, salade, tomate et cheddar.",
+          "description_ar": "لحم بقري وخس وطماطم وشيدر.",
+          "price": "700.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/1.webp",
+          "groups": [
+            "size",
+            "extras"
+          ]
+        },
+        {
+          "slug": "fire",
+          "fr": "Jalapeño Smash",
+          "ar": "سماش حار",
+          "description_fr": "Bœuf, jalapeños et sauce fumée.",
+          "description_ar": "لحم بقري وهالابينو وصلصة مدخنة.",
+          "price": "780.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/2.webp",
+          "groups": [
+            "size",
+            "extras"
+          ]
+        },
+        {
+          "slug": "forest",
+          "fr": "Forestier",
+          "ar": "برغر الفطر",
+          "description_fr": "Champignons poêlés et oignons confits.",
+          "description_ar": "فطر مشوّح وبصل مكرمل.",
+          "price": "820.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/3.webp",
+          "groups": [
+            "size",
+            "extras"
+          ]
+        },
+        {
+          "slug": "duo",
+          "fr": "Duo Double Smash + menu",
+          "ar": "ثنائي دبل سماش مع وجبة",
+          "description_fr": "Deux Double Smash, un accompagnement et une boisson à partager.",
+          "description_ar": "قطعتا دبل سماش مع مقبلات ومشروب للمشاركة.",
+          "price": "1600.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/0.webp",
+          "groups": [
+            "side",
+            "drink"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chicken",
+      "fr": "Poulet",
+      "ar": "دجاج",
+      "products": [
+        {
+          "slug": "crisp",
+          "fr": "Crispy Chicken",
+          "ar": "دجاج مقرمش",
+          "description_fr": "Poulet pané, laitue et mayonnaise.",
+          "description_ar": "دجاج مقرمش وخس ومايونيز.",
+          "price": "650.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/4.webp",
+          "groups": []
+        },
+        {
+          "slug": "hot",
+          "fr": "Hot Chicken",
+          "ar": "دجاج حار",
+          "description_fr": "Poulet pimenté, chou et cornichons.",
+          "description_ar": "دجاج حار وملفوف ومخلل.",
+          "price": "700.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/5.webp",
+          "groups": []
+        },
+        {
+          "slug": "tenders",
+          "fr": "Tenders",
+          "ar": "ستربس",
+          "description_fr": "Trois filets de poulet croustillants.",
+          "description_ar": "ثلاث قطع فيليه مقرمشة.",
+          "price": "550.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/6.webp",
+          "groups": []
+        },
+        {
+          "slug": "wings",
+          "fr": "Wings BBQ",
+          "ar": "أجنحة باربكيو",
+          "description_fr": "Six ailes laquées au barbecue.",
+          "description_ar": "ستة أجنحة بصلصة الباربكيو.",
+          "price": "600.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/7.webp",
+          "groups": []
+        },
+        {
+          "slug": "box",
+          "fr": "Box de 12 wings barbecue à partager",
+          "ar": "علبة من اثني عشر جناح دجاج بصلصة الباربكيو للمشاركة",
+          "description_fr": "Douze ailes, sauce fumée.",
+          "description_ar": "اثنا عشر جناحاً بصلصة مدخنة.",
+          "price": "1100.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/7.webp",
+          "groups": []
+        }
+      ]
+    },
+    {
+      "slug": "sides",
+      "fr": "À côté",
+      "ar": "مقبلات",
+      "products": [
+        {
+          "slug": "fries",
+          "fr": "Frites",
+          "ar": "بطاطا مقلية",
+          "description_fr": "Pommes de terre dorées, sel fin.",
+          "description_ar": "بطاطا ذهبية وملح ناعم.",
+          "price": "200.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/8.webp",
+          "groups": []
+        },
+        {
+          "slug": "loaded",
+          "fr": "Frites cheddar",
+          "ar": "بطاطا بالشيدر",
+          "description_fr": "Cheddar, oignon vert et bœuf grillé.",
+          "description_ar": "شيدر وبصل أخضر ولحم مشوي.",
+          "price": "350.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/9.webp",
+          "groups": []
+        },
+        {
+          "slug": "rings",
+          "fr": "Onion rings",
+          "ar": "حلقات بصل",
+          "description_fr": "Six rondelles panées.",
+          "description_ar": "ست حلقات مقرمشة.",
+          "price": "300.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/10.webp",
+          "groups": []
+        },
+        {
+          "slug": "sticks",
+          "fr": "Mozza sticks",
+          "ar": "أصابع موزاريلا",
+          "description_fr": "Quatre bâtonnets de mozzarella.",
+          "description_ar": "أربع قطع موزاريلا.",
+          "price": "400.00",
+          "available": false,
+          "featured": false,
+          "image": "/food/11.webp",
+          "groups": []
+        },
+        {
+          "slug": "big",
+          "fr": "Grande frite",
+          "ar": "بطاطا كبيرة",
+          "description_fr": "Double portion de frites.",
+          "description_ar": "حصة مضاعفة من البطاطا.",
+          "price": "320.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/8.webp",
+          "groups": []
+        }
+      ]
+    },
+    {
+      "slug": "drinks",
+      "fr": "Boissons",
+      "ar": "مشروبات",
+      "products": [
+        {
+          "slug": "cola",
+          "fr": "Cola",
+          "ar": "كولا",
+          "description_fr": "Cola glacé, 33 cl.",
+          "description_ar": "كولا مثلجة، ٣٣ سل.",
+          "price": "150.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/12.webp",
+          "groups": [
+            "size"
+          ]
+        },
+        {
+          "slug": "lemon",
+          "fr": "Citronnade",
+          "ar": "ليمونادة",
+          "description_fr": "Citron pressé et glaçons.",
+          "description_ar": "ليمون طازج وثلج.",
+          "price": "250.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/13.webp",
+          "groups": []
+        },
+        {
+          "slug": "tea",
+          "fr": "Thé glacé",
+          "ar": "شاي مثلج",
+          "description_fr": "Thé noir à la pêche.",
+          "description_ar": "شاي أسود بالخوخ.",
+          "price": "250.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/14.webp",
+          "groups": []
+        },
+        {
+          "slug": "shake",
+          "fr": "Milkshake fraise",
+          "ar": "ميلك شيك الفراولة",
+          "description_fr": "Fraise, lait et crème fouettée.",
+          "description_ar": "فراولة وحليب وكريمة.",
+          "price": "450.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/15.webp",
+          "groups": []
+        },
+        {
+          "slug": "max",
+          "fr": "Citronnade XL",
+          "ar": "ليمونادة كبيرة",
+          "description_fr": "Citron pressé, 50 cl.",
+          "description_ar": "ليمون طازج، ٥٠ سل.",
+          "price": "350.00",
+          "available": true,
+          "featured": false,
+          "image": "/food/13.webp",
+          "groups": []
+        }
+      ]
+    }
+  ]
+}

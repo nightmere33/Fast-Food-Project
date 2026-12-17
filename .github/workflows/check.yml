@@ -1,0 +1,64 @@
+name: foundation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      DEMO: '1'
+      PGPASSWORD: ci-disposable
+      NEXT_TELEMETRY_DISABLED: '1'
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: forge
+          POSTGRES_DB: forge
+          POSTGRES_PASSWORD: ci-disposable
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U forge" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate Compose
+        run: POSTGRES_PASSWORD="$PGPASSWORD" docker compose config --quiet
+      - name: API and schema
+        working-directory: apps/backend
+        run: |
+          pip install -r requirements.lock
+          ruff check .
+          ruff format --check .
+          python manage.py check
+          python manage.py makemigrations --check
+          python manage.py migrate
+          python manage.py seed_demo
+          python -m pytest
+          echo "E2E_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: Start API
+        working-directory: apps/backend
+        run: |
+          python manage.py demo_staff smoke
+          python manage.py runserver --noreload &
+      - name: UI and browser
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+          npm start &
+          RESTAURANT=second-demo npm start -- -p 3001 &
+          for port in 3000 3001; do
+            curl -fsS --retry 12 --retry-connrefused http://127.0.0.1:$port/api/v1/health
+          done
+          npm run e2e
+          RESTAURANT=second-demo BASE_URL=http://127.0.0.1:3001 npm run e2e
+          npm audit --omit=dev --audit-level=high

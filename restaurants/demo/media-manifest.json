@@ -1,0 +1,8 @@
+{
+  "source": "Original AI-generated demonstration photography, 2026-12-17",
+  "path": "apps/web/public/food",
+  "hero": "hero.webp",
+  "tiles": "0.webp through 15.webp, row-major crops of a 4 by 4 studio sheet",
+  "reuse": "Larger servings reuse the corresponding individual food photograph. Both presets preview the same menu.",
+  "restriction": "Replace with client-approved photos and confirmed portions before launch."
+}
