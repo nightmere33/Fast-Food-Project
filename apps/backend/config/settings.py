@@ -65,6 +65,7 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAdminUser"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "EXCEPTION_HANDLER": "config.errors.handler",
     "NUM_PROXIES": 0,
     "DEFAULT_THROTTLE_RATES": {"login": "8/min"},
 }

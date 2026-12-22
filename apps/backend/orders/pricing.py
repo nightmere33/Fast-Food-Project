@@ -1,5 +1,6 @@
 import hashlib
 import json
+from collections import Counter
 from decimal import Decimal
 
 from django.utils import timezone
@@ -42,7 +43,7 @@ def is_open(branch, now):
 
 
 def price_line(item, product):
-    if not product or not product.available:
+    if not product or not product.sellable:
         reject("unavailable")
     variants = list(product.variants.all())
     variant = next(
@@ -94,6 +95,12 @@ def price(cart, branch):
         .in_bulk(field_name="slug")
     )
     lines = [price_line(line, products.get(line["product"])) for line in cart["items"]]
+    wanted = Counter()
+    for line in cart["items"]:
+        wanted[line["product"]] += line["quantity"]
+    for slug, quantity in wanted.items():
+        if products[slug].stock is not None and products[slug].stock < quantity:
+            reject("out_of_stock")
     subtotal = sum(Decimal(line["amount"]) for line in lines)
     if subtotal < policy.minimum:
         reject("below_minimum")

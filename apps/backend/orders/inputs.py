@@ -37,6 +37,24 @@ class Submission(Cart):
     quote = s.CharField(max_length=256)
 
 
+class StaffCart(Cart):
+    # The branch comes from the staff URL, never from the body.
+    branch = None
+
+
+class StaffContact(Contact):
+    last = s.CharField(max_length=80, required=False, allow_blank=True)
+    phone = s.RegexField(
+        r"^(?:0|\+213)[567][0-9]{8}$", max_length=13, required=False, allow_blank=True
+    )
+
+
+class StaffSubmission(StaffCart):
+    contact = StaffContact()
+    quote = s.CharField(max_length=256)
+    source = s.ChoiceField(choices=["phone", "whatsapp", "counter"])
+
+
 def parse(serializer, data):
     value = serializer(data=data)
     value.is_valid(raise_exception=True)

@@ -13,6 +13,7 @@ from catalog.models import Branch
 
 from .models import Event, Order, Outbox, Payment
 from .pricing import digest, price, reject
+from .stock import reserve
 
 
 class Conflict(APIException):
@@ -56,6 +57,7 @@ def public(order):
         "status": order.status,
         "payment_status": order.payment.status,
         "snapshot": order.snapshot,
+        "can_cancel": order.status == "PENDING" and order.branch.policy.customer_cancel,
         "history": list(order.events.order_by("created").values("status", "created")),
     }
 
@@ -68,13 +70,14 @@ def enqueue(order, kind):
 
 
 @transaction.atomic
-def submit(data, key, user):
+def submit(data, key, user, staff=False):
     customer = (
         user
         if settings.CUSTOMER_ACCOUNTS and user.is_authenticated and not user.is_staff
         else None
     )
-    fingerprint = digest([customer.pk if customer else None, data])
+    actor = user if staff else customer
+    fingerprint = digest([actor.pk if actor else None, data])
     # Serialize identical retries even before the order row exists.
     with connection.cursor() as cursor:
         cursor.execute("SELECT pg_advisory_xact_lock(%s)", [int(key[:15], 16)])
@@ -84,12 +87,14 @@ def submit(data, key, user):
             raise Conflict({"code": "key_reused"})
         return order, False
     branch = branch_for(data["branch"], lock=True)
-    if not branch.policy.checkout:
+    if not staff and not branch.policy.checkout:
         reject("checkout_disabled")
     contact = data["contact"]
     if data["method"] == "delivery" and not contact.get("address"):
         reject("address_required")
-    if contact.get("notes") and not branch.policy.instructions:
+    if data["method"] == "delivery" and not contact.get("phone"):
+        reject("phone_required")
+    if not staff and contact.get("notes") and not branch.policy.instructions:
         reject("notes_disabled")
     snapshot = price(data, branch)
     try:
@@ -111,11 +116,13 @@ def submit(data, key, user):
         total=snapshot["total"],
         request_key=key,
         fingerprint=fingerprint,
+        source=data.get("source", "web"),
+        reserved=reserve(data["items"]),
         expires=timezone.now() + timedelta(days=30),
     )
     order.tracking_hash = digest(token_for(order))
     order.save(force_insert=True)
     Payment.objects.create(order=order)
-    Event.objects.create(order=order, status=order.status, actor=customer)
+    Event.objects.create(order=order, status=order.status, actor=actor)
     enqueue(order, "confirmation")
     return order, True

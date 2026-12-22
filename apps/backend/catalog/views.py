@@ -16,6 +16,7 @@ from .models import Branch, Category, Product
 
 class ProductSerializer(serializers.ModelSerializer):
     media_url = serializers.CharField(source="photo.url", default=None, read_only=True)
+    available = serializers.BooleanField(source="sellable", read_only=True)
 
     class Meta:
         model = Product
@@ -115,6 +116,8 @@ def summary(request):
         {
             "branches": list(branches.values("fr", "ar", "slug", "membership__role")),
             "products": Product.objects.count(),
-            "available": Product.objects.filter(available=True).count(),
+            "available": Product.objects.filter(available=True)
+            .exclude(stock=0)
+            .count(),
         }
     )

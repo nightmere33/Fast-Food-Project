@@ -54,6 +54,7 @@ class Config(GuestView):
                 "checkout": policy.checkout,
                 "whatsapp": bool(policy.whatsapp),
                 "instructions": policy.instructions,
+                "customer_cancel": policy.customer_cancel,
                 "minimum": str(policy.minimum),
                 "discount": str(policy.discount),
                 "discount_from": str(policy.discount_from),
@@ -86,7 +87,7 @@ class Choices(GuestView):
         return Response(
             {
                 **named(product),
-                "available": product.available,
+                "available": product.sellable,
                 "price": str(product.price),
                 "variants": [
                     {**choice(v), "available": v.available}

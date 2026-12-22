@@ -71,6 +71,12 @@ class Product(Named):
     available = models.BooleanField(default=True)
     featured = models.BooleanField(default=False)
     position = models.PositiveSmallIntegerField()
+    # Portions left to sell. Empty means the quantity is not limited.
+    stock = models.PositiveIntegerField(null=True, blank=True)
+
+    @property
+    def sellable(self):
+        return self.available and self.stock != 0
 
     class Meta:
         ordering = ["position", "pk"]

@@ -32,6 +32,7 @@ class Policy(models.Model):
     discount_from = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     restaurant_name = models.CharField(max_length=100, default="Restaurant")
     contact_number = models.CharField(max_length=32, blank=True)
+    customer_cancel = models.BooleanField(default=False)
 
     class Meta:
         constraints = [
@@ -109,6 +110,8 @@ class Order(models.Model):
     expires = models.DateTimeField()
     request_key = models.CharField(max_length=64, unique=True)
     fingerprint = models.CharField(max_length=64)
+    # Limited portions taken by this order, by product id, returned if it is cancelled.
+    reserved = models.JSONField(default=dict)
 
     class Meta:
         indexes = [models.Index(fields=["branch", "status", "-created"])]

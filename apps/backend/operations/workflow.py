@@ -5,6 +5,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied
 from orders.models import Event, Order
 from orders.pricing import digest, reject
 from orders.service import Conflict, enqueue
+from orders.stock import release
 
 from .models import Audit, PrintAttempt, Receipt
 
@@ -42,6 +43,39 @@ def ticket(order, kind):
     return Receipt.objects.create(order=order, kind=kind, snapshot=common)
 
 
+def void(order):
+    if order.payment.status != "DUE":
+        raise Conflict({"code": "already_settled"})
+    order.payment.status = "VOID"
+    order.payment.save(update_fields=["status"])
+    release(order)
+
+
+def record(order, target, reason, actor):
+    order.status = target
+    order.save(update_fields=["status"])
+    Event.objects.create(order=order, status=target, actor=actor, reason=reason)
+
+
+@transaction.atomic
+def customer_cancel(pk):
+    """Cancel for the holder of the tracking link, while nobody has accepted yet."""
+    order = (
+        Order.objects.select_for_update(of=("self",))
+        .select_related("payment", "branch__policy", "customer")
+        .get(pk=pk)
+    )
+    if order.status == "CANCELLED":
+        return order
+    if not order.branch.policy.customer_cancel:
+        raise PermissionDenied({"code": "cancel_disabled"})
+    if order.status != "PENDING":
+        raise Conflict({"code": "contact_restaurant"})
+    void(order)
+    record(order, "CANCELLED", "customer", order.customer)
+    return order
+
+
 def transition(order, target, reason, actor, role):
     current = order.status
     ready = "READY_FOR_PICKUP" if order.method == "pickup" else "OUT_FOR_DELIVERY"
@@ -61,13 +95,8 @@ def transition(order, target, reason, actor, role):
     if target in ("REJECTED", "CANCELLED"):
         if not reason:
             reject("reason_required")
-        if order.payment.status != "DUE":
-            raise Conflict({"code": "already_settled"})
-        order.payment.status = "VOID"
-        order.payment.save(update_fields=["status"])
-    order.status = target
-    order.save(update_fields=["status"])
-    Event.objects.create(order=order, status=target, actor=actor, reason=reason)
+        void(order)
+    record(order, target, reason, actor)
     if target == "ACCEPTED":
         ticket(order, "kitchen")
         ticket(order, "customer")

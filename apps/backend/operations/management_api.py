@@ -34,9 +34,15 @@ SHARED = {
 }
 
 
+PLACEHOLDER = "/food/placeholder.webp"
+
+
 class RecordSerializer(s.ModelSerializer):
     image = s.RegexField(
-        r"^/food/[a-zA-Z0-9_-]+\.webp$", max_length=100, required=False
+        r"^/food/[a-zA-Z0-9_-]+\.webp$",
+        max_length=100,
+        required=False,
+        allow_blank=True,
     )
 
     def get_fields(self):
@@ -48,8 +54,10 @@ class RecordSerializer(s.ModelSerializer):
     def validate(self, data):
         if set(self.initial_data) - set(self.fields):
             reject("unexpected_fields")
-        if self.Meta.model == Product and not self.instance and not data.get("image"):
-            reject("image_required")
+        if self.Meta.model == Product and not data.get("image"):
+            # Lets staff create a product first and upload its photo right after.
+            if not self.instance or "image" in data:
+                data["image"] = PLACEHOLDER
         if self.Meta.model == Policy and data.get("whatsapp"):
             number = data["whatsapp"]
             if (

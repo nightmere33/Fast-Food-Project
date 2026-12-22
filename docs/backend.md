@@ -1,6 +1,6 @@
 # Backend integration checkpoint • 17 December 2026
 
-Backend portions of milestones 2 and 3. The current storefront still supports menu browsing and staff summary only. All paths below are relative to /api/v1. See [OpenAPI](../packages/api-contract/openapi.json) for the route inventory. Management bodies and some responses are generic there. The serializers and integration tests are authoritative for field details.
+Backend portions of milestones 2 and 3. The storefront and staff desk in apps/web use these endpoints. All paths below are relative to /api/v1. See [OpenAPI](../packages/api-contract/openapi.json) for the route inventory. Management bodies and some responses are generic there. The serializers and integration tests are authoritative for field details.
 
 ## Customer ordering
 
@@ -43,6 +43,16 @@ POST /session with username and password. Use /admin/centre as the branch prefix
 - Manager and owner use GET/POST /manage/{resource} and GET/PATCH/DELETE /manage/{resource}/{id}. Local resources are zones, hours, closures and policy (update only). Shared resources are products, categories, groups, options and variants. Multi-branch shared edits require owner. Use numeric foreign keys for management. The public order API uses slugs. Policy covers pause, checkout, pickup, delivery, instructions, fees/discount thresholds, receipt width, public identity, email and WhatsApp.
 - POST /products/{id}/photo with multipart file. Accept static JPEG, PNG or WebP up to 5 MiB and 12 MP. Re-encode as WebP. DELETE detaches an image. Plan storage cleanup and backups separately.
 - Owner manages /team with GET and POST (username, password, role), PATCH /team/{id} with role or DELETE to revoke. Roles are owner, manager, cashier, kitchen and driver. GET /audit returns the latest 200 management and order actions.
+
+## Added on 22 December 2026
+
+- **Staff orders.** POST /admin/{branch}/quote prices a cart without `branch`, then POST /admin/{branch}/orders records it with that `quote`, a `contact`, a `source` (phone, whatsapp or counter) and an Idempotency-Key. Owner, manager and cashier only. Only `contact.first` is always required. Delivery also needs phone and address. It works when web checkout is off, but not when the restaurant is closed or paused. The order starts as PENDING. The response includes `id` for later actions and `token` for the tracking link.
+- **Customer cancellation.** POST /tracking/cancel with X-Order-Token and CSRF. Off by default, enabled with `customer_cancel` in the policy resource. Allowed only while PENDING, safe to repeat. Orders return `can_cancel` so the UI knows when to show the button. Errors are 403 cancel_disabled and 409 contact_restaurant.
+- **Limited stock.** Products have an optional `stock` in the products resource. Null means unlimited. Orders take portions when they are created, and rejection or cancellation returns them. At 0 the product is shown as unavailable. A cart above the remaining quantity gets 400 out_of_stock. Stock is shared by all branches.
+- **Overview.** GET /admin/{branch}/overview returns today's counts, all open orders, the oldest pending time and products with 5 portions or fewer. Money fields are present only for owner and manager.
+- **Archive search.** GET /admin/{branch}/orders also accepts `q` (reference, customer name or phone), `method` and `source`. Kitchen and driver cannot use `q`.
+- **Errors.** Every API error now has a string `code`. Bad input returns invalid_fields with the details under `fields`. CSRF failures from Django itself may still be HTML.
+- **Products without a photo.** A blank `image` becomes /food/placeholder.webp, so staff can create a product and then upload its photo.
 
 ## Runtime boundaries
 
