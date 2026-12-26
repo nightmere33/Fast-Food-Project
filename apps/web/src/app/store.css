@@ -173,9 +173,16 @@ nav a:first-child:after {
   color: #151311;
   font-weight: 800;
 }
-.cta:hover,
-.tile:hover {
-  transform: translateY(-4px);
+.cta:active, .tile:active {
+  transform: scale(.98);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cta:hover, .tile:hover {
+    transform: translateY(-4px);
+  }
+  .tile:hover {
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--dark) 10%, transparent);
+  }
 }
 .seal {
   position: absolute;
@@ -239,7 +246,7 @@ nav a:first-child:after {
   font-size: clamp(44px, 4vw, 66px);
 }
 .tools h2 span {
-  color: #e95418;
+  color: color-mix(in srgb, var(--accent) 65%, var(--dark));
 }
 .filters {
   gap: 8px;
@@ -283,7 +290,31 @@ dialog,
   border: 1px solid #241a0b18;
   padding: 20px;
 }
+.emptyMenu {
+  text-align: center;
+  padding: 32px 0;
+}
+.emptyMenu button {
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--dark);
+  color: var(--paper);
+  border-radius: 32px;
+}
+.tile[data-available="false"] img {
+  filter: grayscale(.85);
+  opacity: .65;
+}
+.tile[data-available="true"] small,
+.tile:is(:focus-visible, :hover) span svg {
+  background: var(--accent);
+  color: var(--dark);
+}
+[dir="rtl"] .tile span svg {
+  scale: -1 1;
+}
 .tile {
+  transition: transform .18s, box-shadow .18s;
   text-align: start;
   position: relative;
   display: flex;
@@ -522,9 +553,21 @@ footer {
     padding: 0 10px;
   }
   .tools input {
-    width: 90px;
+    width: clamp(96px, 30vw, 180px);
+    font-size: 16px;
+  }
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 8px;
+    margin: -8px;
+    width: calc(100% + 16px);
+    scrollbar-width: thin;
+    scroll-snap-type: inline proximity;
   }
   .filters button {
+    flex: none;
+    scroll-snap-align: center;
     padding: 0 12px;
     font-size: 13px;
     gap: 5px;

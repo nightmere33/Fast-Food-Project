@@ -80,6 +80,7 @@ const pairs = {
   previous: ["Précédent", "السابق"],
   sound: ["Alerte sonore", "تنبيه صوتي"],
   search: ["Référence", "المرجع"],
+  customerSearch: ["Référence, nom ou téléphone", "المرجع أو الاسم أو الهاتف"],
   newStaff: ["Ajouter un membre", "إضافة موظف"],
   payPrompt: ["Confirmer les espèces reçues ?", "تأكيد استلام المبلغ؟"],
   deletePrompt: ["Retirer cet accès ?", "حذف الصلاحية؟"],

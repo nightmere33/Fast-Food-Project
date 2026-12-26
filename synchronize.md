@@ -23,9 +23,16 @@ schemas in `packages/api-contract/openapi.json` (1.3.0).
    Add a `customer_cancel` checkbox to the policy form.
 3. `stock` field in the product form (send null, not "", for unlimited).
 4. Today's overview screen: GET /admin/{branch}/overview.
-5. Order search box: send `q` instead of `reference` for sales roles (kitchen and driver must keep `reference`).
-   Date, payment, method and source filters exist too.
+5. Add date, payment (sales only), method and source filters to the order list.
 6. Show a message from the error `code` (out_of_stock, closed, below_minimum, phone_required...).
+
+## Frontend update (2026-12-25)
+
+Desk.tsx uses orderSearch.ts for role-specific searches. Owners, managers and cashiers can search
+by reference, customer name or phone. Other roles use reference only. staffText.ts provides
+French and Arabic labels. Empty searches omit the filter. All 3 tests in tests/orderSearch.test.mjs
+passed with Node. Missing npm dependencies blocked lint, typecheck, the full suite, build and browser checks.
+Next, verify the inbox with sales and kitchen accounts against the seeded backend.
 
 ## Still missing
 
@@ -86,3 +93,19 @@ schemas in `packages/api-contract/openapi.json` (1.3.0).
   - Verified on Linux with PostgreSQL 16: ruff, migration check, pytest 36/36, and on the unchanged frontend code
     lint, typecheck, `npm test` 2/2, build and Playwright 9/9 (demo preset). No screen uses the new endpoints yet.
   - Next: the frontend list above.
+
+## Storefront update (2026-12-26)
+
+Menu.tsx and menuItems.ts put available dishes first and support accent-insensitive French
+and Arabic search. Reset clears both filters. store.css uses preset colors, scrollable
+mobile categories and subdued unavailable photos. The existing 3D hero stays in place.
+Five menuItems and orderSearch tests passed. Updated showcase.spec.ts for reset and ordering.
+Registry DNS blocked npm ci. Run README checks with dependencies and verify mobile RTL,
+keyboard focus, both presets and the sales/kitchen search split before merging.
+
+- 2026-12-26 (Claude): Reviewed and tested the two frontend updates above (order search and menu).
+  - Lint, typecheck, `npm test` 7/7, build and Playwright pass: 9/9 on demo, 6 passed and 3 skipped by design on second-demo.
+    These runs used Next.js 16.4.6. The branch still has 16.4.2, which fails `npm audit` in the GitHub check.
+  - Checked in Chrome in French and Arabic at 320, 375 and 1280 px, and order search with an owner and a kitchen account.
+  - To improve: order search sends a request for almost every key typed, and keyboard focus is lost after "Voir toute la carte".
+  - Next: error messages by `code`, then the rest of the frontend list.

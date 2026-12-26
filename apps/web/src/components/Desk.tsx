@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api, type Order, type Named, type Snapshot } from "@/lib/api";
 import { staffText } from "@/lib/staffText";
+import { orderSearch } from "@/lib/orderSearch";
 import { messages, money, type Lang } from "@/lib/messages";
 import { Summary } from "./Sheet";
 import Management from "./Management";
@@ -327,6 +328,7 @@ export default function Desk({ branch, lang }: { branch: Branch; lang: Lang }) {
     [page, go] = useState(1),
     [tick, refresh] = useState(0);
   const [sound, enable] = useState(false);
+  const { label, maxLength, suffix } = orderSearch(role, query);
   const audio = useRef<AudioContext | null>(null),
     seen = useRef(new Set<string>());
   useEffect(
@@ -346,8 +348,7 @@ export default function Desk({ branch, lang }: { branch: Branch; lang: Lang }) {
             "orders?page=" +
             page +
             (pending ? "&status=PENDING" : "") +
-            "&reference=" +
-            encodeURIComponent(query),
+            suffix,
         );
         if (!live) return;
         const incoming = result.results.filter(
@@ -377,7 +378,7 @@ export default function Desk({ branch, lang }: { branch: Branch; lang: Lang }) {
       live = false;
       clearTimeout(timer);
     };
-  }, [base, pending, query, page, tick, view, sound]);
+  }, [base, pending, suffix, page, tick, view, sound]);
   const rows = queue?.results ?? [],
     active =
       rows.find((r) => r.id === selected) ?? (!selected ? rows[0] : undefined);
@@ -427,8 +428,10 @@ export default function Desk({ branch, lang }: { branch: Branch; lang: Lang }) {
               </div>
               <input
                 type="search"
-                aria-label={t.search}
-                placeholder={t.search}
+                aria-label={t[label]}
+                placeholder={t[label]}
+                maxLength={maxLength}
+                autoComplete="off"
                 value={query}
                 onChange={(e) => {
                   pick("");

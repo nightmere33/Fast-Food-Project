@@ -18,12 +18,15 @@ test("live catalog, filter, keyboard detail and empty state", async ({
   await expect(page.locator(".tile")).toHaveCount(5);
   await page.locator(".tile").first().press("Enter");
   await expect(page.getByRole("dialog")).toContainText(
-    data.categories[1].products[0].fr,
+    (data.categories[1].products.find((p: { available: boolean }) => p.available) ?? data.categories[1].products[0]).fr,
   );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await page.getByRole("searchbox").fill("zzz");
   await expect(page.getByRole("status")).toContainText("Aucun produit");
+  await page.getByRole("button", { name: "Voir toute la carte" }).click();
+  await expect(page.getByRole("searchbox")).toHaveValue("");
+  await expect(page.locator(".tile")).toHaveCount(20);
 });
 test("mobile RTL, static fallback, no overflow", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

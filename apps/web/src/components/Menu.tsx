@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useShop } from "./Shop";
+import { menuItems } from "@/lib/menuItems";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -31,10 +32,7 @@ export default function Menu({
   const [filter, choose] = useState("");
   const [query, search] = useState("");
   const { open } = useShop();
-  const items = categories
-    .filter((c) => !filter || filter === c.slug)
-    .flatMap((c) => c.products)
-    .filter((p) => p[lang].toLowerCase().includes(query.trim().toLowerCase()));
+  const items = menuItems(categories, lang, filter, query);
   return (
     <>
       <div className="tools">
@@ -42,7 +40,7 @@ export default function Menu({
           {t.menu}
           <span>.</span>
         </h2>
-        <div className="filters">
+        <div className="filters" role="group" aria-label={t.menu}>
           {[{ slug: "", fr: t.all, ar: t.all }, ...categories].map((c) => {
             const Icon = icons[c.slug] ?? LayoutGrid;
             return (
@@ -68,12 +66,22 @@ export default function Menu({
           />
         </label>
       </div>
-      {!items.length && <p role="status">{t.empty}</p>}
+      {!items.length && (
+        <div className="emptyMenu">
+          <p role="status">{t.empty}</p>
+          {(filter || query) && (
+            <button onClick={() => { choose(""); search(""); }}>
+              {lang === "fr" ? "Voir toute la carte" : "عرض القائمة كاملة"}
+            </button>
+          )}
+        </div>
+      )}
       <div className="tiles">
         {items.map((p) => (
           <button
             key={p.slug}
             className="tile"
+            data-available={p.available}
             onClick={() => {
               open({ product: p });
             }}
