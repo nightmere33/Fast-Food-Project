@@ -105,7 +105,8 @@ keyboard focus, both presets and the sales/kitchen search split before merging.
 
 - 2026-12-26 (Claude): Reviewed and tested the two frontend updates above (order search and menu).
   - Lint, typecheck, `npm test` 7/7, build and Playwright pass: 9/9 on demo, 6 passed and 3 skipped by design on second-demo.
-    These runs used Next.js 16.4.6. The branch still has 16.4.2, which fails `npm audit` in the GitHub check.
+  - Upgraded `next` and `eslint-config-next` 16.4.2 to 16.4.6 and ran `npm audit fix`: 0 vulnerabilities. The runs above used 16.4.6.
+    Run `npm ci` after pulling.
   - Checked in Chrome in French and Arabic at 320, 375 and 1280 px, and order search with an owner and a kitchen account.
   - To improve: order search sends a request for almost every key typed, and keyboard focus is lost after "Voir toute la carte".
   - Next: error messages by `code`, then the rest of the frontend list.

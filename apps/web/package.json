@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "gsap": "3.15.0",
     "lucide-react": "1.61.0",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "zod": "4.6.7",
     "three": "0.186.1",
-    "gsap": "3.15.0"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
@@ -17,14 +17,14 @@
     "@types/node": "20.19.43",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "eslint": "9.39.5",
-    "eslint-config-next": "16.4.2",
-    "tailwindcss": "4.3.3",
-    "typescript": "5.9.3",
     "@types/three": "0.186.0",
-    "react-scan": "0.5.7",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "react-doctor": "0.9.18",
     "react-grab": "0.2.0",
-    "react-doctor": "0.9.18"
+    "react-scan": "0.5.7",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
   },
   "scripts": {
     "build": "next build",
