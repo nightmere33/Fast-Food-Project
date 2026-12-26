@@ -42,6 +42,8 @@ export function mount(
   let model: T.Group | undefined;
   let draw: () => void = () => undefined;
   let pointer: { id: number; x: number; yaw: number } | undefined;
+  // Keep real time when frames are slow. By default GSAP stretches the animation instead.
+  gsap.ticker.lagSmoothing(0);
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const options = { signal: abort.signal };
 

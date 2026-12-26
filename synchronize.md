@@ -131,3 +131,7 @@ and the second preset with dependencies installed before approval.
   - Checked in Chrome (software rendering) at 1280, 412 and 320 px in French and Arabic: open, separate, rotate, back to photo, cancel.
     Not tested on a real phone.
   - Next: error messages by `code` (task 1).
+
+- 2026-12-26 (Claude): The GitHub check failed on the burger commit: the 3D browser test ran out of time.
+  - Cause: with slow frames GSAP stretched the 0.8 s separation to about 20 s, which would also affect slow phones.
+  - Fixed in burgerScene.ts with `gsap.ticker.lagSmoothing(0)`. With 600 ms frames it now settles in under 3 s.
