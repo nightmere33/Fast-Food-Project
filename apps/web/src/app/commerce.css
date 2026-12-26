@@ -273,16 +273,29 @@ button:disabled {
 .visual.rendered {
   z-index: 0;
   mask-image: none;
-  background: radial-gradient(ellipse at center, #6a3118 0%, transparent 68%);
+  background:
+    radial-gradient(ellipse 32% 5% at 50% 91%, #0009, transparent),
+    radial-gradient(ellipse at 48% 46%, #6a311855, transparent 69%);
 }
-.rendered img {
-  visibility: hidden;
-}
-.rendered canvas {
+.visual canvas {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 91%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visual:not([data-motion="none"]) :is(canvas, img) {
+    transition: opacity 360ms ease-in-out;
+  }
+}
+.rendered img {
+  opacity: 0;
+}
+.rendered canvas {
+  opacity: 1;
+  pointer-events: auto;
   touch-action: pan-y;
   cursor: grab;
 }
@@ -314,7 +327,12 @@ button:disabled {
   border-radius: 32px;
   min-height: 44px;
 }
-.modelTools button:hover {
+.modelTools button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--dark);
+  border-color: transparent;
+}
+.modelTools button:hover:not([aria-pressed="true"]) {
   background: #30251c;
 }
 .scene:has(.rendered) .seal {
@@ -325,14 +343,14 @@ button:disabled {
     bottom: 8px;
     inset-inline-end: auto;
   }
-  .visual.rendered {
-    margin-bottom: 36px;
+  .scene:has(.modelTools) .visual {
+    margin-bottom: 44px;
   }
   .scene:has(.modelTools) .seal {
-    bottom: 12%;
+    bottom: calc(12% + 32px);
   }
   .modelTools button {
     font-size: 13px;
-    padding-inline: 12px;
+    padding-inline: clamp(8px, 2.8vw, 12px);
   }
 }

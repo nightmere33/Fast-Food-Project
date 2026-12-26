@@ -67,11 +67,10 @@ export default function HeroImage({
         if (!live || !canvas.current) return;
         scene.current = mount(
           canvas.current,
-          motion === "none" ||
-            matchMedia("(prefers-reduced-motion: reduce)").matches,
+          motion === "none",
           fallback,
+          () => { if (live) show(true); },
         );
-        show(true);
       })
       .catch(fallback);
     return () => {
@@ -82,7 +81,7 @@ export default function HeroImage({
   }, [active, motion]);
   return (
     <>
-      <div className={"visual" + (ready ? " rendered" : "")}>
+      <div data-motion={motion} className={"visual" + (ready ? " rendered" : "")}>
         <Image
           ref={ref}
           alt=""
@@ -95,7 +94,7 @@ export default function HeroImage({
         {active && <canvas ref={canvas} aria-label={t.model} role="img" />}
       </div>
       {model && (
-        <div className="modelTools">
+        <div className="modelTools" aria-live="polite">
           {error ? (
             <span>{t.no3d}</span>
           ) : !active ? (
@@ -104,7 +103,13 @@ export default function HeroImage({
               {t.preview}
             </button>
           ) : !ready ? (
-            <span>{messages[lang].loading}</span>
+            <>
+              <span role="status">{messages[lang].loading}</span>
+              <button onClick={() => set(false)}>
+                <Camera size={17} />
+                {t.photo}
+              </button>
+            </>
           ) : (
             <>
               <button
@@ -118,6 +123,7 @@ export default function HeroImage({
                 {t.photo}
               </button>
               <button
+                aria-pressed={expanded}
                 onClick={() => {
                   scene.current?.expand(!expanded);
                   expand(!expanded);

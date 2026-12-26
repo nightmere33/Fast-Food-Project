@@ -110,3 +110,24 @@ keyboard focus, both presets and the sales/kitchen search split before merging.
   - Checked in Chrome in French and Arabic at 320, 375 and 1280 px, and order search with an owner and a kitchen account.
   - To improve: order search sends a request for almost every key typed, and keyboard focus is lost after "Voir toute la carte".
   - Next: error messages by `code`, then the rest of the frontend list.
+
+## 2026-12-26 — Interactive burger, frontend 5f0a00c
+
+HeroImage.tsx and burgerScene.ts load public/models/burger.glb only on request.
+The photo remains until first render. The eight layers separate with camera
+compensation. Drag or use Rotation for front and three-quarter views.
+commerce.css handles the crossfade, touch controls and reduced motion.
+Tests in tests/burger.test.mjs and e2e/motion.spec.ts cover asset structure,
+lazy loading and download failure. Six focused Node tests passed and the
+changed TypeScript transpiled. Sampled vertex projections fit the frame.
+Registry DNS and missing dependencies blocked the full README checks.
+Verify production build, mobile FR/AR, WebGL, cancellation, reduced motion
+and the second preset with dependencies installed before approval.
+
+- 2026-12-26 (Claude): Reviewed and tested the interactive burger above.
+  - Fixed in burgerScene.ts: a type error that stopped `next build`, and the download limit is now 60 s instead of 20 s
+    because the 3.3 MB model failed on a 1 Mbps connection.
+  - Lint, typecheck, `npm test` 8/8, build and Playwright pass: 10/10 on demo, 6 passed and 4 skipped by design on second-demo.
+  - Checked in Chrome (software rendering) at 1280, 412 and 320 px in French and Arabic: open, separate, rotate, back to photo, cancel.
+    Not tested on a real phone.
+  - Next: error messages by `code` (task 1).
